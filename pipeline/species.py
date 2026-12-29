@@ -219,10 +219,13 @@ TARGET_SPECIES: list[Species] = [
         "group": "traesvamp",
         "edible": True,
         "lookalike_risk": "low",
-        "tier": "core",  # promoted 2026-09: passed the temporal backtest
+        # back to extra 2026-12: fruits year-round, so its calendar_random gain
+        # over habitat sits at the 0.005 margin (+0.0052 on 2026-12-14, +0.0030
+        # with SE 0.0032 on 2026-12-28) and blocked the weekly deploy
+        "tier": "extra",
         "gbif_usage_key": 5249271,
         "notes": "Jelly fungus on elder, fruits year-round, so the seasonal signal is "
-        "thin -- but the backtest still clears. No toxic lookalikes.",
+        "thin; its backtest gain over habitat is within noise. No toxic lookalikes.",
     },
     {
         "danish_name": "Almindelig Pigsvamp",
