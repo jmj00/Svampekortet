@@ -511,9 +511,9 @@ export class SpeciesListView {
   private refresh(): void {
     const sort = this.effectiveSort();
     const matched = this.sorted(this.matched(), sort);
-    // `extra`-tier species are shown apart, without a score (ADR-0012).
-    const core = matched.filter((s) => s.tier !== "extra");
-    const extra = matched.filter((s) => s.tier === "extra");
+    // Every species is ranked in one list, `extra` too (the owner's choice,
+    // 2026-12; ADR-0012 update): the detail view marks a score that is not
+    // validated.
 
     for (const chip of this.chips.querySelectorAll<HTMLButtonElement>("button")) {
       const value = chip.dataset.filter;
@@ -539,30 +539,16 @@ export class SpeciesListView {
     this.renderStatus();
 
     const parts: HTMLElement[] = [];
-    if (core.length > 0) parts.push(this.listOf(core, sort, true));
-    if (extra.length > 0) {
-      const head = el("div", "panel-group");
-      const title = el("h3", "panel-group__title", "Flere arter");
-      title.append(el("span", "panel-group__n", String(extra.length)));
-      head.append(
-        title,
-        el(
-          "p",
-          "panel-group__note",
-          "Uden forholdstal – modellen er endnu ikke valideret for disse arter.",
-        ),
-      );
-      parts.push(head, this.listOf(extra, sort, false));
-    }
-    if (matched.length === 0) parts.push(this.emptyState());
+    if (matched.length > 0) parts.push(this.listOf(matched, sort));
+    else parts.push(this.emptyState());
     this.results.replaceChildren(...parts);
   }
 
-  private listOf(species: SpeciesSummary[], sort: SortKey, scored: boolean): HTMLUListElement {
+  private listOf(species: SpeciesSummary[], sort: SortKey): HTMLUListElement {
     const list = el("ul", "panel-list");
     // Ranked by score: the species that could not be scored here come last,
     // under a divider, so the scored ones read as one block.
-    const split = scored && sort === "score" && this.scores !== null;
+    const split = sort === "score" && this.scores !== null;
     let divided = false;
     for (const s of species) {
       const unscored = split && !this.scores?.has(s.slug);
@@ -681,7 +667,7 @@ export class SpeciesListView {
     button.append(thumb, text);
 
     let rating: HTMLElement | null = null;
-    if (species.tier !== "extra" && this.opts.hasModel) {
+    if (this.opts.hasModel) {
       rating = el("span", "species-row__rating");
       button.append(rating);
     }

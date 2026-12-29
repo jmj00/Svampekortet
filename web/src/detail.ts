@@ -96,6 +96,11 @@ const ICONS = {
     "M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2C10.8 19.5 4.5 13.2 4.5 5.5a2 2 0 0 1 2-2z",
   ],
   down: ["M12 5v13", "M6 13l6 6 6-6"],
+  uncertain: [
+    "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z",
+    "M9.6 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1.1.9-1.1 1.6v.4",
+    "M12 16.9v.2",
+  ],
 } as const;
 
 function icon(name: keyof typeof ICONS, className = "ico"): SVGSVGElement {
@@ -808,15 +813,6 @@ export function conditionsCard(
   card.dataset.band = band;
 
   card.append(el("h3", "cond-kicker", "Forhold ved nålen i dag"));
-  if (!validated) {
-    card.append(
-      el(
-        "p",
-        "cond-caveat",
-        "Forholdstallet er ikke valideret for denne art endnu – brug det med forbehold.",
-      ),
-    );
-  }
 
   // the number
   const head = el("div", "cond-head");
@@ -838,12 +834,38 @@ export function conditionsCard(
   gauge.style.setProperty("--pct", String(score.value));
   gauge.append(ring, el("span", "cond-value", String(score.value)));
   const meta = el("div", "cond-meta");
+  const label = el("strong", "cond-label", qualitativeLabel(score.value));
   meta.append(
-    el("strong", "cond-label", qualitativeLabel(score.value)),
+    label,
     el("span", "cond-sub", `${score.value} af 100 · relativt forholdstal, ikke en sandsynlighed`),
   );
   head.append(gauge, meta);
   card.append(head);
+  // Not validated (tier "extra"): a small mark by the score, which opens a
+  // one-line explanation. The species is still ranked with the others.
+  if (!validated) {
+    const note = el(
+      "p",
+      "cond-caveat",
+      "Forholdstallet er endnu ikke valideret mod tidligere fund for denne art – brug det " +
+        "med forbehold.",
+    );
+    note.id = `cond-caveat-${doc.slug}`;
+    note.hidden = true;
+    const mark = el("button", "cond-uncertain");
+    mark.type = "button";
+    mark.setAttribute("aria-expanded", "false");
+    mark.setAttribute("aria-controls", note.id);
+    mark.setAttribute("aria-label", "Usikkert forholdstal – vis forklaring");
+    mark.title = "Usikkert forholdstal";
+    mark.append(icon("uncertain"));
+    mark.addEventListener("click", () => {
+      note.hidden = !note.hidden;
+      mark.setAttribute("aria-expanded", String(!note.hidden));
+    });
+    label.append(mark);
+    card.append(note);
+  }
 
   // what it is made of
   const factors = scoreFactors(score);

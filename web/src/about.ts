@@ -273,8 +273,9 @@ export function openAbout(manifest: Manifest, scrollTo?: AboutSection): void {
       h(
         "p",
         undefined,
-        `For ${extraCount} af arterne (vist under "Flere arter") er forholdstallet endnu ikke ` +
-          "valideret, og det bør bruges med forbehold.",
+        `For ${extraCount} af arterne er forholdstallet endnu ikke valideret, og det bør bruges ` +
+          "med forbehold. De står i listen med de andre, og på artens side er tallet markeret " +
+          "med et lille spørgsmålstegn.",
       ),
     );
   }

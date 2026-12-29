@@ -548,8 +548,43 @@
   color: var(--muted);
 }
 
+/* The mark by the label for a score that is not validated (tier "extra"). */
+.cond-uncertain {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-left: 0.35rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  vertical-align: -0.2em;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+  cursor: pointer;
+}
+
+/* 44px to hit, 24px to see. */
+.cond-uncertain::after {
+  content: "";
+  position: absolute;
+  inset: -0.625rem;
+}
+
+.cond-uncertain .ico {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.cond-uncertain:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
 .cond-caveat {
-  margin: 0 0 0.8rem;
+  margin: 0.7rem 0 0;
   padding: 0.5rem 0.65rem;
   background: color-mix(in srgb, var(--accent) 14%, var(--surface));
   border-left: 3px solid var(--accent);
