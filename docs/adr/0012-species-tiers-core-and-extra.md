@@ -103,3 +103,12 @@ format, not the enum, drives the UI.
   ("Kun for erfarne") and the Satans Rørhat / Djævle-Rørhat lookalike section
   carry the warning. The hidden *N. praestigiator* entry is gone; it was the same
   species under a name the archive does not use.
+
+## Update 2026-12-29: extra species are ranked with the others
+
+The owner chose to list every species in one ranked list, `extra` included,
+instead of a separate "Flere arter" group without scores. A score that is not
+validated is marked in the species' detail view: a small question-mark button by
+the score's label, which opens a one-line explanation. The About page says so.
+The forest ranking ("de bedste skove i nærheden") counts every species too. The
+build gate is unchanged: only `core` species can fail the build.

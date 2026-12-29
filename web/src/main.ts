@@ -650,15 +650,14 @@ const forestFinder = initForestFinder({
   rankingFailed: () => (panelFailed ? "offline" : appManifest && !appModelBundle ? "none" : null),
   getRanking: () => {
     // Rank against whatever the panel is currently showing (e.g. only kantarel
-    // species if that is what is searched), not always every core species.
+    // species if that is what is searched), not always every species.
     const slugs = panel?.getRankableSlugs();
     if (!appManifest || !appModelBundle || !slugs) return null;
-    const coreCount = appManifest.species.filter((s) => s.tier === "core").length;
     return {
       manifest: appManifest,
       modelBundle: appModelBundle,
       slugs,
-      filtered: slugs.size < coreCount,
+      filtered: slugs.size < appManifest.species.length,
     };
   },
   goToForest: (forest, camera) => {

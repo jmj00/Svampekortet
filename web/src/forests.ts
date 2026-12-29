@@ -5,7 +5,7 @@
 // Two ranking modes: plain distance (nearestForests, always available), and
 // "best conditions nearby" (rankForestsByScore) -- the highest current
 // conditions score any species in the given `slugs` set reaches at that spot
-// (the panel passes its currently search/chip-filtered core-tier species, so
+// (the panel passes its currently search/chip-filtered species, so
 // e.g. searching "kantarel" ranks forests for kantarel specifically), reusing
 // the same per-species scoring the pin's ranked list already computes. Capped
 // to the nearest MAX_CANDIDATES_TO_SCORE before scoring: scoring is a real (if

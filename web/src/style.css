@@ -1704,36 +1704,6 @@ input[type="search"]::-webkit-search-cancel-button {
   }
 }
 
-/* --- "Flere arter": species whose score is not validated yet --- */
-.panel-group {
-  margin: 0.5rem 0 0.2rem;
-  padding: 0.6rem 0.7rem;
-  border-radius: var(--sp-radius);
-  background: var(--bg);
-}
-
-.panel-group__title {
-  display: flex;
-  align-items: baseline;
-  gap: 0.45rem;
-  margin: 0;
-  font-size: 0.95rem;
-  font-weight: 700;
-}
-
-.panel-group__n {
-  color: var(--muted);
-  font-size: 0.8rem;
-  font-weight: 400;
-  font-variant-numeric: tabular-nums;
-}
-
-.panel-group__note {
-  margin: 0.1rem 0 0;
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
 /* --- nothing matches --- */
 .panel-empty {
   display: flex;
