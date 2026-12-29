@@ -12,6 +12,7 @@ import { createForestScores } from "./forestscores";
 import { forestAtPin, pinForest } from "./forests";
 import { createLocateGate, LOCATION_DENIED_MESSAGE } from "./locate";
 import { createMap, type MapBundle } from "./map";
+import { handleMapLoadFailure } from "./mapload";
 import { initNavigation, type Navigation, type Snapshot } from "./nav";
 import { loadModelBundle, type ModelBundle } from "./model";
 import { createPinMarker, labelPinMarker } from "./mappin";
@@ -52,10 +53,18 @@ const storedPin = readStoredPin();
 const RESTORED_ZOOM = 11;
 
 // MapLibre is its own chunk; everything that touches the map waits on this.
+// If it cannot load even after the retries in map.ts, mapload.ts reloads once
+// or says so on the map, and everything waiting on the map keeps waiting:
+// there is nothing to draw on. The error is reported once (unhandled
+// rejection -> Sentry), not once per waiting caller.
 const mapReady: Promise<MapBundle> = createMap(
   "map",
   storedPin ? { center: storedPin.lngLat, zoom: RESTORED_ZOOM } : undefined,
-);
+).catch((err: unknown) => {
+  handleMapLoadFailure("map");
+  void Promise.reject(err);
+  return new Promise<MapBundle>(() => {});
+});
 
 /** Where a pin came from: decides what the camera still has to do. */
 type PinSource = "map" | "locate" | "address";
@@ -131,7 +140,7 @@ mapReady
       afterPin("locate", [longitude, latitude]);
     });
   })
-  .catch((err) => console.error("map failed to load", err));
+  .catch((err) => console.error("map setup failed", err));
 
 let panel: SpeciesPanel | null = null;
 /** Today's ranking at the pin, summed up; null until the panel has scored
