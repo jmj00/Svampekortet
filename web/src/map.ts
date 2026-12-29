@@ -4,7 +4,9 @@ import type {
   RasterSourceSpecification,
   StyleSpecification,
 } from "maplibre-gl";
+import maplibreCssUrl from "maplibre-gl/dist/maplibre-gl.css?url";
 import "./map.css";
+import { loadStylesheet, withRetry } from "./mapload";
 import {
   BASEMAP_ID,
   BASEMAP_PREFIX,
@@ -250,8 +252,11 @@ export async function createMap(
   /** Where to open instead of the whole country (a pin restored from last time). */
   initial?: { center: [number, number]; zoom: number },
 ): Promise<MapBundle> {
-  const maplibregl = await import("maplibre-gl");
-  await import("maplibre-gl/dist/maplibre-gl.css");
+  // Both retried on failure (mapload.ts); main.ts handles a final failure.
+  const [maplibregl] = await Promise.all([
+    withRetry(() => import("maplibre-gl")),
+    withRetry((n) => loadStylesheet(maplibreCssUrl, n)),
+  ]);
 
   const map = new maplibregl.Map({
     container,
