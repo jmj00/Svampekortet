@@ -110,5 +110,5 @@ The owner chose to list every species in one ranked list, `extra` included,
 instead of a separate "Flere arter" group without scores. A score that is not
 validated is marked in the species' detail view: a small question-mark button by
 the score's label, which opens a one-line explanation. The About page says so.
-The build gate is unchanged: only `core` species can fail the build. The forest
-ranking still uses `core` species only.
+The forest ranking ("de bedste skove i nærheden") counts every species too. The
+build gate is unchanged: only `core` species can fail the build.

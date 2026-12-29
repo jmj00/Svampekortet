@@ -209,14 +209,10 @@ export class SpeciesListView {
     if (this.root.isConnected) this.refresh();
   }
 
-  /** Core-tier species in the current filter, for ranking forests against the
-   * same subset the user is browsing. */
+  /** Species in the current filter, for ranking forests against the same
+   * subset the user is browsing (every tier, as in the list). */
   rankableSlugs(): Set<string> {
-    return new Set(
-      this.matched()
-        .filter((s) => s.tier === "core")
-        .map((s) => s.slug),
-    );
+    return new Set(this.matched().map((s) => s.slug));
   }
 
   /** Start over with a clean filter (the start screen's ways in): no search

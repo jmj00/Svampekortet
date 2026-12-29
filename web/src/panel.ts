@@ -101,7 +101,7 @@ export class SpeciesPanel {
     this.focusOpenedRow();
   }
 
-  /** Core-tier species matching the current search/chip filter — so "forests
+  /** Species matching the current search/chip filter — so "forests
    * near me" can rank against the same subset the user is currently browsing
    * (e.g. only kantarel species, if that's what's searched). */
   getRankableSlugs(): Set<string> {
