@@ -562,6 +562,8 @@ function showTab(tab: "svampe" | "skove"): void {
   for (const button of tabButtons) {
     button.setAttribute("aria-pressed", String(button.dataset.tab === tab));
   }
+  // The view just shown may still be scrolled from when the sheet was full.
+  sheet.contentToTop();
 }
 
 for (const button of tabButtons) {

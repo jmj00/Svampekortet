@@ -29,6 +29,9 @@ export interface Sheet {
   atMost(snap: Snap): void;
   /** Visible height of the sheet at the half snap, in px (0 on desktop). */
   halfHeight(): number;
+  /** Scroll the content back to its top if the sheet is below "full" (call
+   * after showing a view that may have been left scrolled). */
+  contentToTop(): void;
 }
 
 interface SheetOptions {
@@ -148,6 +151,16 @@ export function initSheet(opts: SheetOptions): Sheet {
   }
 
   /** `halfMeans`: where a request for "half" goes when there are only two stops. */
+  /** Below "full" the content cannot scroll (vertical drags move the sheet:
+   * `touch-action: pan-x` in style.css, and the touch handling below), so it
+   * must not be left scrolled there, or its top is out of reach: the list was
+   * scrolled while full, then a snap or a tab switch lowered the sheet. */
+  function contentToTop(): void {
+    for (const el of body.querySelectorAll<HTMLElement>("*")) {
+      if (el.scrollTop > 0) el.scrollTop = 0;
+    }
+  }
+
   function snapTo(next: Snap, animate = true, halfMeans: "peek" | "full" = "full"): void {
     if (!active) return;
     toMoving();
@@ -157,6 +170,7 @@ export function initSheet(opts: SheetOptions): Sheet {
     if (next === "peek" && body.contains(document.activeElement)) handle.focus();
     current = next;
     sheet.dataset.snap = next;
+    if (next !== "full") contentToTop();
     // With two stops, the step up from peek is all the way.
     handle.setAttribute("aria-label", HANDLE_LABEL[next === "peek" && twoStops() ? "half" : next]);
     delete app.dataset.sheetDragging;
@@ -420,5 +434,8 @@ export function initSheet(opts: SheetOptions): Sheet {
       if (active && rank(current) > rank(s)) snapTo(s, true, "peek");
     },
     halfHeight: () => (active ? heights.half : 0),
+    contentToTop: () => {
+      if (active && current !== "full") contentToTop();
+    },
   };
 }
